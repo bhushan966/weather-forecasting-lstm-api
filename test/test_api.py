@@ -11,14 +11,6 @@ sys.path.insert(0, str(BASE_DIR))
 
 from api.main import app
 
-@pytest.fixture
-def client():
-
-    # Context manager runs FastAPI lifespan
-    with TestClient(app) as test_client:
-        yield test_client
-
-
 def test_health(client):
 
     response = client.get("/health")
